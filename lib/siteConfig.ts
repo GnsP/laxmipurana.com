@@ -9,6 +9,7 @@ export interface PuranaRouteInfo {
 
 export const SITE_CONFIG = {
   domain: 'https://laxmipurana.com',
+  gaMeasurementId: process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID || 'G-WMT00EQ97P',
   siteNameOdia: 'ଲକ୍ଷ୍ମୀପୁରାଣ',
   siteNameEnglish: 'laxmipurana.com',
   fullTitle: 'ଲକ୍ଷ୍ମୀପୁରାଣ | laxmipurana.com',
