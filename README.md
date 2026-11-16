@@ -1,40 +1,43 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/pages/api-reference/create-next-app).
+# ଲକ୍ଷ୍ମୀପୁରାଣ · laxmipurana.com
 
-## Getting Started
+Statically exported Next.js archive presenting both traditions of Balarama Dasa's *Laxmipurana* in Odia:
+- **ପ୍ରାଚୀନ ଲକ୍ଷ୍ମୀପୁରାଣ** (`/prachina-laxmipurana`) — classical *Dandi* metre palm-leaf manuscript version
+- **ମାଣବସା ଲକ୍ଷ୍ମୀପୁରାଣ** (`/manabasa-laxmipurana`) — traditional *Chaudakshari* ritual recitation version
 
-First, run the development server:
+## Local Development
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open http://localhost:3000 in your browser.
 
-You can start editing the page by modifying `pages/index.tsx`. The page auto-updates as you edit the file.
+## Static Export
 
-[API routes](https://nextjs.org/docs/pages/building-your-application/routing/api-routes) can be accessed on [http://localhost:3000/api/hello](http://localhost:3000/api/hello). This endpoint can be edited in `pages/api/hello.ts`.
+```bash
+npm run build
+```
 
-The `pages/api` directory is mapped to `/api/*`. Files in this directory are treated as [API routes](https://nextjs.org/docs/pages/building-your-application/routing/api-routes) instead of React pages.
+Generates the static site in `out/` (configured via `output: "export"` in `next.config.ts`), including `CNAME`, `.nojekyll`, `robots.txt`, `sitemap.xml`, and `404.html`.
 
-This project uses [`next/font`](https://nextjs.org/docs/pages/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## GitHub Pages & Custom Domain (`laxmipurana.com`)
 
-## Learn More
+Deployment is automated via [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml) on every push to `main`:
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn-pages-router) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/pages/building-your-application/deploying) for more details.
+1. **GitHub Repository Settings**:
+   - Navigate to **Settings → Pages**.
+   - Under **Build and deployment → Source**, select **GitHub Actions**.
+   - Set **Custom domain** to `laxmipurana.com` and enable **Enforce HTTPS** once DNS verification finishes.
+2. **DNS Records (`laxmipurana.com`)**:
+   - Add four `A` records on `@` pointing to GitHub Pages IPv4 addresses:
+     - `185.199.108.153`
+     - `185.199.109.153`
+     - `185.199.110.153`
+     - `185.199.111.153`
+   - (Optional IPv6) Add four `AAAA` records on `@`:
+     - `2606:50c0:8000::153`
+     - `2606:50c0:8001::153`
+     - `2606:50c0:8002::153`
+     - `2606:50c0:8003::153`
+   - Add a `CNAME` record on `www` pointing to `<your-github-username>.github.io`.
