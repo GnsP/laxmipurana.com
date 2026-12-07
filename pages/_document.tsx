@@ -66,7 +66,7 @@ export default class MyDocument extends Document {
           <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
           <link
             rel="stylesheet"
-            href="https://fonts.googleapis.com/css2?family=Noto+Sans:ital,wght@0,400..700;1,400..700&display=swap"
+            href="https://fonts.googleapis.com/css2?family=Noto+Sans+Oriya:wght@400..700&family=Noto+Sans:ital,wght@0,400..700;1,400..700&display=swap"
           />
           <link
             rel="stylesheet"
